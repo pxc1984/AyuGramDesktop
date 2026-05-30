@@ -607,7 +607,7 @@ void Panel::requestActivate() {
 	_widget->showAndActivate();
 	if (const auto widget = _webview ? _webview->window.widget() : nullptr) {
 		InvokeQueued(widget, [=] {
-			if (widget->isVisible()) {
+			if (_webview && _webview->window.widget() == widget && widget->isVisible()) {
 				_webview->window.focus();
 			}
 		});
